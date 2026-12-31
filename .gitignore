@@ -1,0 +1,36 @@
+# 環境変数・ローカル設定
+.env
+.env.*
+!/.env.example
+.envrc
+*.local
+*.local.*
+/config/local.*
+/config/local/
+php.ini
+.user.ini
+/.idea/
+/.vscode/
+
+# ログ・機密情報
+*.log
+*.log.*
+logs/
+error_log
+secrets/
+secrets.*
+credentials.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# ローカルのデータ・バックアップ
+/data/*
+!/data/.gitkeep
+/database/dumps/
+/*.sql
+*.dump
+*.sql.gz
+*.bak
+*.sqlite*
