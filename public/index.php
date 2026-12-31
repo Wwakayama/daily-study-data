@@ -15,6 +15,7 @@ $status = 'PHP は正常に動作しています';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>起動確認 | プログラミング勉強app（仮）</title>
+    <link rel="icon" type="image/png" href="sprout.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
