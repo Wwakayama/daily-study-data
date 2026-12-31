@@ -87,3 +87,10 @@ p::before {
     border-width: 0 0 2px 2px;
     transform: rotate(-45deg);
 }
+
+@media (max-width: 22rem) {
+    section,
+    p {
+        padding-inline: 0.5rem;
+    }
+}

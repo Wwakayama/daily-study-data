@@ -120,7 +120,7 @@ try {
 - Apache 起動中に次を実行します。トップは 200、残りは 403 または 404 が期待値です。PHP 内蔵サーバーの場合はポートを 8000 に読み替えます。
 
 ```powershell
-'/', '/.env', '/.env.example', '/.git/config', '/config/database.php', '/src/Database.php', '/tests/database.php', '/questions.json' | ForEach-Object {
+'/', '/.env', '/.env.example', '/.git/config', '/config/database.php', '/src/Database.php', '/tests/database.php', '/data/', '/database/', '/questions.json' | ForEach-Object {
     curl.exe -s -o NUL -w "%{http_code} $_\n" "http://127.0.0.1:8080$_"
 }
 ```

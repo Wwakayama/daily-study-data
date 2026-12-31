@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+// PHP 内蔵サーバーが未定義のパスを起動画面に転送した場合も 404 を返す。
+if (($_SERVER['PATH_INFO'] ?? '') !== '') {
+    http_response_code(404);
+    exit;
+}
+
 $status = 'PHP は正常に動作しています';
 ?>
 <!doctype html>
