@@ -81,13 +81,23 @@ function setupNavigation() {
         }
         (activeTab ?? tabs[0]).setAttribute('aria-current', activeTab ? 'page' : 'location');
         document.title = name === 'home' ? appName : title + ' | ' + appName;
+        // 低い画面では main の代わりにページ全体がスクロールする。
         main.scrollTop = 0;
+        window.scrollTo(0, 0);
         if (moveFocus) {
             const heading = screen.querySelector('h2[tabindex]') ?? document.querySelector('h1');
             heading.focus({ preventScroll: true });
         }
     }
 
+    // 同じタブを再度押したときは hashchange が発生しない。
+    for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+            if (tab.hash === location.hash) {
+                showScreen(true);
+            }
+        });
+    }
     window.addEventListener('hashchange', () => showScreen(true));
     showScreen(false);
 }
