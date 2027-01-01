@@ -3,20 +3,20 @@
 
 ## プログラミング勉強app（仮）
 
-PHP と JavaScript を毎日学ぶ初学者向けのアプリです。DAY3 では PHP の起動画面と、MySQL に接続できるかを確認する CLI テストを用意しています。学習機能の仕様は [承認済み要件](docs/requirements.md) と [基本設計](docs/basic-design.md) を参照してください。
+PHP と JavaScript を毎日学ぶ初学者向けのアプリです。DAY4 では DB 未設定でもホーム、学習メニュー、下部ナビゲーション、ナイトモードを試せます。学習日数と次の称号の目安は仮データです。出題・採点・記録は今後実装予定です。[承認済み要件](docs/requirements.md) と [基本設計](docs/basic-design.md) も参照してください。
 
 ## 使用技術と動作環境
 
 - Windows、XAMPP（Apache 2.4、PHP 8.1 以上の CLI と Apache 用 PHP、PDO、pdo_mysql）
 - MySQL 8.0 または XAMPP 同梱の MariaDB（コントロールパネル上は MySQL）
-- HTML、CSS、ブラウザー（Edge や Chrome など）。JavaScript は今後の学習画面で使用予定です。
+- HTML、CSS、JavaScript が有効な最新のブラウザー（Edge や Chrome など）。
 - Git、PowerShell。追加のフレームワークやパッケージのインストールは不要です。
 
 ## フォルダ構成
 
 ```text
 daily-study-data/
-├── public/          Web 公開用の起動画面、CSS、画像
+├── public/          Web 公開用のホーム画面、CSS、JavaScript、画像
 ├── src/             PHP の処理（PDO 接続）
 ├── config/          接続設定の読み込み
 ├── database/        今後のテーブル定義など
@@ -33,7 +33,7 @@ daily-study-data/
 
 ### 1. 準備
 
-例では [XAMPP](https://www.apachefriends.org/jp/index.html) を `C:\xampp` にインストールし、Git が利用できる状態で PowerShell を開きます。リポジトリは **htdocs などの Web 公開フォルダの外** に置きます。PR の確認時は clone の後で `git switch feature/day03-project-setup` をリポジトリ内で実行してください。
+例では [XAMPP](https://www.apachefriends.org/jp/index.html) を `C:\xampp` にインストールし、Git が利用できる状態で PowerShell を開きます。リポジトリは **htdocs などの Web 公開フォルダの外** に置きます。DAY4 の PR の確認時は clone の後で `git switch feature/day04-home-navigation` をリポジトリ内で実行してください。
 
 ```powershell
 git clone https://github.com/Wwakayama/daily-study-data.git C:\dev\daily-study-data
@@ -66,7 +66,7 @@ Listen 127.0.0.1:8080
 ```
 
 4. PowerShell で `& 'C:\xampp\apache\bin\httpd.exe' -t` を実行し、`Syntax OK` を確認します。XAMPP Control Panel で Apache を起動または再起動します。
-5. ブラウザーで `http://127.0.0.1:8080/` を開き、アプリ名と「PHP は正常に動作しています」が表示されることを確認します。この表示は PHP の起動だけを確認します。
+5. ブラウザーで `http://127.0.0.1:8080/` を開き、アプリ名と「今日の学習」「自由学習」を確認します。DAY3 の起動確認は `http://127.0.0.1:8080/#status` で「PHP は正常に動作しています」と表示されます。DB 接続は別途 CLI で確認します。
 
 Apache の設定前に画面だけ確認する場合は、リポジトリ直下で以下を実行します。表示先は `http://127.0.0.1:8000/` です。終了するには Ctrl+C を押します。
 
@@ -114,9 +114,19 @@ try {
 }
 ```
 
-### 表示・公開範囲
+### ホーム画面と操作
 
-- ブラウザーの開発者ツールで幅 375px の縦画面にし、文字の欠けや横スクロールがないことを確認します。
+1. DB 未設定でトップを開き、初回はライトモードで「次の称号まで」が表示されることを確認します。目標カードを押して「初学者卒業まで」（365 日）に切り替え、もう一度押して戻します。
+2. PHP 5 問、JavaScript 10 問、解説、間違い復習、実践演習の各リンクを開きます。画面名と「今後実装予定」、ホームに戻る操作を確認します。
+3. ランダム出題で 3・5・10 問をそれぞれ選び、選択した数と URL（例 `#random/5`）を確認します。ブラウザーの戻る・進むも試します。
+4. 下部のホーム・記録・称号・設定を順に開き、選択枠を確認します。設定でナイトモードに切り替え、ホームへ移動・再読み込みしても維持されることを確認します。
+5. 開発者ツールで同じオリジンの localStorage の `daily-study.theme` を `invalid` に変え、再読み込みするとライト表示に戻ります。サイトデータの保存を禁止した環境でも画面移動と切り替えを試せます。保存できないときは設定画面に案内を表示します。
+6. 幅 320px、375px の縦画面と PC で横スクロールや文字欠けがないことを確認します。文字拡大と Tab、Shift+Tab、Enter、Space による操作時もフォーカスと選択状態を確認します。
+
+JavaScript の構文は Node.js を利用できる環境で `node --check public/app.js`、実行時のエラーはブラウザーの開発者ツールのコンソールで確認します。
+
+### 公開範囲
+
 - Apache 起動中に次を実行します。トップは 200、残りは 403 または 404 が期待値です。PHP 内蔵サーバーの場合はポートを 8000 に読み替えます。
 
 ```powershell
